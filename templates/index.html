@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Prediction Market Game</title>
+    <link rel="stylesheet" href="/static/game.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="title">
+            <h1>📈 META PREDICTOR 📉</h1>
+            <p>Press Left or Right arrow to predict the market</p>
+        </div>
+        <div id="hud">
+            <span id="score-display">Score: 0</span>
+            <span id="timer-display">Time: 2.0</span>
+            <span id="streak-display">Streak: 0</span>
+        </div>
+        <canvas id="gameCanvas" width="600" height="400"></canvas>
+        <div id="controls">
+            <button id="leftBtn" class="pred-btn">◀ LEFT</button>
+            <button id="rightBtn" class="pred-btn">RIGHT ▶</button>
+        </div>
+        <div id="leaderboard">
+            <h3>Leaderboard</h3>
+            <table id="lb-table">
+                <thead>
+                    <tr><th>Rank</th><th>Name</th><th>Score</th></tr>
+                </thead>
+                <tbody>
+                    {% for name, score in top_scores %}
+                    <tr><td>{{ loop.index }}</td><td>{{ name }}</td><td>{{ score }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="gameover-overlay" class="hidden">
+        <div id="gameover-modal">
+            <h2>GAME OVER</h2>
+            <p id="final-score-text">Score: 0</p>
+            <p id="final-streak-text">Best Streak: 0</p>
+            <div id="name-entry">
+                <label>Enter your name:</label>
+                <input type="text" id="player-name" maxlength="10" placeholder="AAA">
+                <button id="submit-score-btn">Save Score</button>
+            </div>
+            <button id="restart-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="/static/game.js"></script>
+</body>
+</html>
+<!-- tweak -->
