@@ -54,3 +54,4 @@ def get_highscores():
 
 if __name__ == '__main__':
     app.run(debug=True)
+# nudge
